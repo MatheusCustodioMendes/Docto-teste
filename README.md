@@ -1,30 +1,29 @@
 # Data Quality Pipeline Dashboard
 
-Dashboard em React + TypeScript para controle de demandas de clínicas acompanhadas pelo time de Data Quality.
+Dashboard para controle das demandas de clínicas do time de Data Quality, com foco em visualização por etapa, filtros, links externos e acompanhamento de SLA.
 
-## Funcionalidades do MVP
+## Recursos atuais
 
-- Visual moderno com foco em UI/UX.
-- Projeto React com Vite e TypeScript.
-- Cards de resumo com indicadores principais.
-- Gráfico em colunas por etapa do pipeline.
-- Tooltip ao passar o mouse nas colunas.
-- Clique na coluna para listar as clínicas daquela etapa.
-- Filtros por clínica/cidade, prioridade e vendedor.
-- Tabela detalhada das demandas.
-- Estrutura preparada para futura conexão com Supabase.
-- Alternância entre tema claro e escuro com preferência salva no navegador.
-
-## Etapas do pipeline
-
-- Waiting information
-- Profiles validation
-- Preboarding Revision
-- On hold
-- Contract validation
-- Follow up activation
-- Closed Won
-- Closed Lost
+- React + TypeScript + Vite
+- Layout responsivo e moderno
+- Tema claro/escuro com botão no canto superior direito
+- Tema salvo no navegador com `localStorage`
+- Cards de resumo operacional
+- Gráfico em colunas por etapa
+- Clique na coluna do gráfico abre um modal com as clínicas daquela etapa
+- Clique em uma clínica abre um modal de detalhamento completo
+- Filtros por clínica/cidade/vendedor, prioridade e vendedor
+- Novas colunas de links externos:
+  - CASE DQ
+  - Marketplace
+  - Hays
+  - Link planilha perfis
+- Adição/edição de links externos via modal
+- Links salvos no navegador com `localStorage`
+- Coluna única de SLA / Tempo parado
+- Tooltip com histórico completo de tempo em cada etapa
+- SLA parado automaticamente em `Closed Won` e `Closed Lost`
+- Arquivo `supabase-schema.sql` preparado para a próxima fase
 
 ## Como rodar localmente
 
@@ -33,50 +32,32 @@ npm install
 npm run dev
 ```
 
-Depois acesse a URL exibida no terminal, normalmente:
+Abra o link mostrado no terminal, normalmente:
 
-```bash
+```text
 http://localhost:5173/
 ```
 
-## Como gerar build
+## Testar build antes de subir
 
 ```bash
 npm run build
 ```
 
-## Configuração futura do Supabase
+## Subir atualização para o GitHub
 
-Crie um arquivo `.env` com base no `.env.example`:
+Depois que o repositório já estiver configurado:
 
-```bash
-VITE_SUPABASE_URL=sua_url_do_supabase
-VITE_SUPABASE_ANON_KEY=sua_chave_anonima
+```cmd
+cd C:\_Projetos\doc-teste-dashboard && npm run build && git add . && git commit -m "Atualizacao do dashboard" && git push
 ```
 
-O arquivo `supabase-schema.sql` contém uma sugestão de tabela para criar no Supabase.
+## Observação sobre dependências
 
-## Deploy na Vercel
+Não rode:
 
-Na Vercel, importe o repositório do GitHub e use as configurações padrão para Vite:
+```bash
+npm audit fix --force
+```
 
-- Framework Preset: Vite
-- Build Command: npm run build
-- Output Directory: dist
-- Install Command: npm install
-
-
-## Observação sobre instalação
-
-Esta versão não inclui `package-lock.json` para evitar apontamentos para registries internos. Se ocorrer erro de rede, confirme o registry com `npm config get registry`.
-
-
-## Observação importante
-
-Não execute `npm audit fix --force`, pois ele pode atualizar o Vite para uma versão incompatível com o plugin React e quebrar o deploy na Vercel.
-
-Versões fixadas para deploy estável:
-
-- Vite: 5.4.21
-- @vitejs/plugin-react: 4.7.0
-- TypeScript: 5.6.2
+Esse comando pode atualizar o Vite para uma versão incompatível com o plugin React usado no projeto. Para esse MVP, mantenha as versões do `package.json`.

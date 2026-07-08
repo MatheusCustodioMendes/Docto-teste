@@ -10,6 +10,21 @@ export type Stage =
 
 export type Priority = 'Alta' | 'Média' | 'Baixa';
 
+export type LinkFieldKey = 'caseDq' | 'marketplace' | 'hays' | 'profileSheet';
+
+export interface ExternalLink {
+  url: string;
+  displayName?: string;
+}
+
+export type DemandLinks = Record<LinkFieldKey, ExternalLink | null>;
+
+export interface StageHistoryItem {
+  stage: Stage;
+  enteredAt: string;
+  exitedAt?: string | null;
+}
+
 export interface Demand {
   id: number;
   clinicName: string;
@@ -21,10 +36,17 @@ export interface Demand {
   deadline: string;
   notes: string;
   city: string;
+  links: DemandLinks;
+  stageHistory: StageHistoryItem[];
 }
 
 export interface StageTotal {
   stage: Stage;
   total: number;
   percent: number;
+}
+
+export interface LinkColumn {
+  key: LinkFieldKey;
+  label: string;
 }

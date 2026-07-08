@@ -1,4 +1,4 @@
-import type { Demand, Stage } from '../types';
+import type { Demand, DemandLinks, Stage, StageHistoryItem } from '../types';
 
 export const PIPELINE_STAGES: Stage[] = [
   'Waiting information',
@@ -10,6 +10,16 @@ export const PIPELINE_STAGES: Stage[] = [
   'Closed Won',
   'Closed Lost',
 ];
+
+const emptyLinks = (): DemandLinks => ({
+  caseDq: null,
+  marketplace: null,
+  hays: null,
+  profileSheet: null,
+});
+
+const history = (items: Array<[Stage, string, string | null]>): StageHistoryItem[] =>
+  items.map(([stage, enteredAt, exitedAt]) => ({ stage, enteredAt, exitedAt }));
 
 export const DEMANDS: Demand[] = [
   {
@@ -23,6 +33,14 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-09',
     city: 'Curitiba',
     notes: 'Aguardando documentos e informações obrigatórias da clínica.',
+    links: {
+      ...emptyLinks(),
+      caseDq: { url: 'https://example.com/case-dq/santa-clara' },
+      profileSheet: { url: 'https://docs.google.com/spreadsheets/d/example-santa-clara' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-08T08:30:00', null],
+    ]),
   },
   {
     id: 2,
@@ -35,6 +53,13 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-10',
     city: 'São Paulo',
     notes: 'Falta confirmação dos profissionais que entrarão no perfil.',
+    links: {
+      ...emptyLinks(),
+      marketplace: { url: 'https://example.com/marketplace/odonto-prime' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-07T14:10:00', null],
+    ]),
   },
   {
     id: 3,
@@ -47,6 +72,14 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-11',
     city: 'Rio de Janeiro',
     notes: 'Validação de especialidades, endereços e dados dos profissionais.',
+    links: {
+      ...emptyLinks(),
+      hays: { url: 'https://example.com/hays/centro-medico-alpha' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-03T09:00:00', '2026-07-03T15:45:00'],
+      ['Profiles validation', '2026-07-03T15:45:00', null],
+    ]),
   },
   {
     id: 4,
@@ -59,6 +92,11 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-14',
     city: 'Campinas',
     notes: 'Cadastro em análise para correção de informações duplicadas.',
+    links: emptyLinks(),
+    stageHistory: history([
+      ['Waiting information', '2026-07-04T08:00:00', '2026-07-04T11:20:00'],
+      ['Profiles validation', '2026-07-04T11:20:00', null],
+    ]),
   },
   {
     id: 5,
@@ -71,6 +109,16 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-12',
     city: 'Curitiba',
     notes: 'Revisão pré-onboarding antes do envio para ativação.',
+    links: {
+      ...emptyLinks(),
+      caseDq: { url: 'https://example.com/case-dq/dental-care-curitiba' },
+      hays: { url: 'https://example.com/hays/dental-care-curitiba' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-04T10:30:00', '2026-07-04T16:00:00'],
+      ['Profiles validation', '2026-07-04T16:00:00', '2026-07-05T09:40:00'],
+      ['Preboarding Revision', '2026-07-05T09:40:00', null],
+    ]),
   },
   {
     id: 6,
@@ -83,6 +131,15 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-13',
     city: 'Belo Horizonte',
     notes: 'Ajustar nomenclatura dos perfis médicos.',
+    links: {
+      ...emptyLinks(),
+      profileSheet: { url: 'https://docs.google.com/spreadsheets/d/example-boa-saude' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-05T08:15:00', '2026-07-05T13:30:00'],
+      ['Profiles validation', '2026-07-05T13:30:00', '2026-07-06T10:15:00'],
+      ['Preboarding Revision', '2026-07-06T10:15:00', null],
+    ]),
   },
   {
     id: 7,
@@ -95,6 +152,12 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-18',
     city: 'Porto Alegre',
     notes: 'Cliente solicitou pausa temporária antes da ativação.',
+    links: emptyLinks(),
+    stageHistory: history([
+      ['Waiting information', '2026-07-05T09:10:00', '2026-07-05T17:00:00'],
+      ['Profiles validation', '2026-07-05T17:00:00', '2026-07-06T16:20:00'],
+      ['On hold', '2026-07-06T16:20:00', null],
+    ]),
   },
   {
     id: 8,
@@ -107,6 +170,17 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-12',
     city: 'São José dos Pinhais',
     notes: 'Contrato precisa ser validado antes de seguir para ativação.',
+    links: {
+      ...emptyLinks(),
+      marketplace: { url: 'https://example.com/marketplace/sol-nascente' },
+      hays: { url: 'https://example.com/hays/sol-nascente', displayName: 'Hays Sol Nascente' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-06T08:45:00', '2026-07-06T13:00:00'],
+      ['Profiles validation', '2026-07-06T13:00:00', '2026-07-07T09:00:00'],
+      ['Preboarding Revision', '2026-07-07T09:00:00', '2026-07-07T15:30:00'],
+      ['Contract validation', '2026-07-07T15:30:00', null],
+    ]),
   },
   {
     id: 9,
@@ -119,6 +193,13 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-15',
     city: 'Joinville',
     notes: 'Validar dados contratuais e endereço de faturamento.',
+    links: emptyLinks(),
+    stageHistory: history([
+      ['Waiting information', '2026-07-06T10:00:00', '2026-07-06T16:45:00'],
+      ['Profiles validation', '2026-07-06T16:45:00', '2026-07-07T12:30:00'],
+      ['Preboarding Revision', '2026-07-07T12:30:00', '2026-07-08T09:30:00'],
+      ['Contract validation', '2026-07-08T09:30:00', null],
+    ]),
   },
   {
     id: 10,
@@ -131,6 +212,19 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-10',
     city: 'São Paulo',
     notes: 'Em follow-up para confirmar ativação final.',
+    links: {
+      ...emptyLinks(),
+      caseDq: { url: 'https://example.com/case-dq/prime-health' },
+      marketplace: { url: 'https://example.com/marketplace/prime-health' },
+      profileSheet: { url: 'https://docs.google.com/spreadsheets/d/example-prime-health' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-06T09:00:00', '2026-07-06T12:30:00'],
+      ['Profiles validation', '2026-07-06T12:30:00', '2026-07-07T08:30:00'],
+      ['Preboarding Revision', '2026-07-07T08:30:00', '2026-07-07T13:30:00'],
+      ['Contract validation', '2026-07-07T13:30:00', '2026-07-07T18:00:00'],
+      ['Follow up activation', '2026-07-07T18:00:00', null],
+    ]),
   },
   {
     id: 11,
@@ -143,6 +237,13 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-15',
     city: 'Curitiba',
     notes: 'Aguardando retorno do time comercial.',
+    links: emptyLinks(),
+    stageHistory: history([
+      ['Waiting information', '2026-07-07T08:00:00', '2026-07-07T10:30:00'],
+      ['Profiles validation', '2026-07-07T10:30:00', '2026-07-07T15:10:00'],
+      ['Preboarding Revision', '2026-07-07T15:10:00', '2026-07-08T08:10:00'],
+      ['Follow up activation', '2026-07-08T08:10:00', null],
+    ]),
   },
   {
     id: 12,
@@ -155,6 +256,16 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-16',
     city: 'Florianópolis',
     notes: 'Perfil pronto, pendente confirmação de início.',
+    links: {
+      ...emptyLinks(),
+      hays: { url: 'https://example.com/hays/bela-vista' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-07T08:20:00', '2026-07-07T11:00:00'],
+      ['Profiles validation', '2026-07-07T11:00:00', '2026-07-07T17:30:00'],
+      ['Preboarding Revision', '2026-07-07T17:30:00', '2026-07-08T09:45:00'],
+      ['Follow up activation', '2026-07-08T09:45:00', null],
+    ]),
   },
   {
     id: 13,
@@ -167,6 +278,20 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-08',
     city: 'Londrina',
     notes: 'Demanda concluída com sucesso.',
+    links: {
+      ...emptyLinks(),
+      caseDq: { url: 'https://example.com/case-dq/saude-integrada' },
+      marketplace: { url: 'https://example.com/marketplace/saude-integrada' },
+      hays: { url: 'https://example.com/hays/saude-integrada' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-01T08:30:00', '2026-07-01T14:00:00'],
+      ['Profiles validation', '2026-07-01T14:00:00', '2026-07-03T10:00:00'],
+      ['Preboarding Revision', '2026-07-03T10:00:00', '2026-07-04T11:40:00'],
+      ['Contract validation', '2026-07-04T11:40:00', '2026-07-05T16:20:00'],
+      ['Follow up activation', '2026-07-05T16:20:00', '2026-07-06T10:00:00'],
+      ['Closed Won', '2026-07-06T10:00:00', '2026-07-06T10:35:00'],
+    ]),
   },
   {
     id: 14,
@@ -179,6 +304,18 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-08',
     city: 'Maringá',
     notes: 'Ativação realizada e validada.',
+    links: {
+      ...emptyLinks(),
+      profileSheet: { url: 'https://docs.google.com/spreadsheets/d/example-nova-era' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-01T10:00:00', '2026-07-01T16:30:00'],
+      ['Profiles validation', '2026-07-01T16:30:00', '2026-07-02T15:00:00'],
+      ['Preboarding Revision', '2026-07-02T15:00:00', '2026-07-03T12:40:00'],
+      ['Contract validation', '2026-07-03T12:40:00', '2026-07-05T09:20:00'],
+      ['Follow up activation', '2026-07-05T09:20:00', '2026-07-06T09:10:00'],
+      ['Closed Won', '2026-07-06T09:10:00', '2026-07-06T09:45:00'],
+    ]),
   },
   {
     id: 15,
@@ -191,6 +328,13 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-09',
     city: 'Recife',
     notes: 'Cliente desistiu da implantação.',
+    links: emptyLinks(),
+    stageHistory: history([
+      ['Waiting information', '2026-07-02T09:00:00', '2026-07-02T15:45:00'],
+      ['Profiles validation', '2026-07-02T15:45:00', '2026-07-04T11:00:00'],
+      ['On hold', '2026-07-04T11:00:00', '2026-07-05T14:15:00'],
+      ['Closed Lost', '2026-07-05T14:15:00', '2026-07-05T14:45:00'],
+    ]),
   },
   {
     id: 16,
@@ -203,6 +347,10 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-16',
     city: 'Salvador',
     notes: 'Faltam dados dos convênios e fotos dos profissionais.',
+    links: emptyLinks(),
+    stageHistory: history([
+      ['Waiting information', '2026-07-08T09:15:00', null],
+    ]),
   },
   {
     id: 17,
@@ -215,5 +363,18 @@ export const DEMANDS: Demand[] = [
     deadline: '2026-07-09',
     city: 'Curitiba',
     notes: 'Ativação validada com sucesso pelo time responsável.',
+    links: {
+      ...emptyLinks(),
+      caseDq: { url: 'https://example.com/case-dq/oral-center-premium' },
+      marketplace: { url: 'https://example.com/marketplace/oral-center-premium' },
+    },
+    stageHistory: history([
+      ['Waiting information', '2026-07-02T08:10:00', '2026-07-02T13:50:00'],
+      ['Profiles validation', '2026-07-02T13:50:00', '2026-07-03T15:20:00'],
+      ['Preboarding Revision', '2026-07-03T15:20:00', '2026-07-04T10:30:00'],
+      ['Contract validation', '2026-07-04T10:30:00', '2026-07-05T11:45:00'],
+      ['Follow up activation', '2026-07-05T11:45:00', '2026-07-06T13:00:00'],
+      ['Closed Won', '2026-07-06T13:00:00', '2026-07-06T13:25:00'],
+    ]),
   },
 ];
